@@ -10,10 +10,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <title>Our Ever After – A Journey to Forever</title>
 <style>
+      /* 5페이지 사진 부분 숨기기 */
 .direction-page .venue-photo-wrap,
 .direction-page .venue-photo-wrap::before,
 .direction-page .venue-photo-wrap::after {
     display: none !important;
+}
+    /* 2페이지 날짜·시간·예식장 글씨만 숨기기 */
+.invitation-signoff {
+    visibility: hidden !important;
 }
 /* Offline-safe system font stack; no external font request required. */
 
@@ -2589,7 +2594,7 @@ function renderInvitation() {
         <div><span>신랑 측</span><strong>${escapeHTML(INVITATION.groomParents)}</strong><span>의 아들 ${escapeHTML(INVITATION.groom)}</span></div>
         <div><span>신부 측</span><strong>${escapeHTML(INVITATION.brideParents)}</strong><span>의 딸 ${escapeHTML(INVITATION.bride)}</span></div>
       </div>
-      <!--<p class="invitation-signoff">${d.year}년 ${d.month + 1}월 ${d.day}일 ${d.weekdayLabel}<br>${d.timeLabel}<br><br>${escapeHTML(INVITATION.venue)}</p>
+      <p class="invitation-signoff">${d.year}년 ${d.month + 1}월 ${d.day}일 ${d.weekdayLabel}<br>${d.timeLabel}<br><br>${escapeHTML(INVITATION.venue)}</p>
     </div>
     ${pageNumber(2)}
   </article>`;
