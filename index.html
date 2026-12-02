@@ -10,9 +10,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <title>Our Ever After – A Journey to Forever</title>
 <style>
-.venue-photo,
-.venue-photo-placeholder {display: none !important;}
-.venue-photo-wrap {display: none !important;}
+.direction-page .venue-photo-wrap,
+.direction-page .venue-photo-wrap::before,
+.direction-page .venue-photo-wrap::after {
+    display: none !important;
+}
 /* Offline-safe system font stack; no external font request required. */
 
 :root {
