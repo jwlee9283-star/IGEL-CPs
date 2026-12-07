@@ -24,25 +24,17 @@
 
 
 <style>
-/* 5페이지 식장 사진과 흰색 박스 완전히 숨기기 */
-.direction-page .venue-photo-wrap {
+      /* 5페이지 사진 부분 숨기기 */
+.direction-page .venue-photo-wrap,
+.direction-page .venue-photo-wrap::before,
+.direction-page .venue-photo-wrap::after {
     display: none !important;
 }
-
-/* 사진 및 대체 이미지 숨기기 */
-.direction-page .venue-photo,
-.direction-page .venue-photo-placeholder {
-    display: none !important;
-}
-
-/* 2페이지 날짜·시간·예식장 글씨 숨기기 */
+    /* 2페이지 날짜·시간·예식장 글씨만 숨기기 */
 .invitation-signoff {
     visibility: hidden !important;
 }
-
-/* 기존 나머지 CSS는 이 아래에 유지 */
-</style>
-</head>
+/* Offline-safe system font stack; no external font request required. */
       
 :root {
   --paper: #f0e4d4;
