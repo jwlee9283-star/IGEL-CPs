@@ -2394,6 +2394,67 @@ body, button, input, select, textarea {
 
 /* V26: remove the lower-right passport seal from the final page. */
 .thankyou-page .final-stamp { display:none !important; }
+      /* 계좌번호 복사 버튼 디자인 */
+.direction-page .family-account-number-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  min-width: 0;
+  margin-top: 2px;
+}
+
+.direction-page .family-account-number-line > span {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  color: #514337;
+  font-size: 7.7px;
+  line-height: 1.45;
+  letter-spacing: -.01em;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.direction-page .account-copy-button {
+  flex: 0 0 auto;
+  min-width: 31px;
+  padding: 3px 6px;
+  border: 1px solid rgba(169,137,103,.55);
+  border-radius: 10px;
+  background: rgba(255,251,245,.58);
+  color: #735a40;
+  font: 8px/1.2 var(--korean);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.direction-page .account-copy-button:active {
+  background: #e8d9c6;
+  transform: translateY(1px);
+}
+
+.direction-page .account-copy-button.is-copied {
+  border-color: #9b876a;
+  background: #e6d9c6;
+  color: #58432f;
+}
+
+.direction-page .account-copy-button.is-error {
+  border-color: #ad806e;
+  color: #8a5142;
+}
+
+@media (max-width: 380px) {
+  .direction-page .family-account-number-line { gap: 3px; }
+  .direction-page .family-account-number-line > span { font-size: 7.1px; }
+  .direction-page .account-copy-button {
+    min-width: 29px;
+    padding: 3px 5px;
+    font-size: 7.5px;
+  }
+}
 </style>
 
 </head>
@@ -2703,9 +2764,20 @@ function renderContactInfo() {
 
 function renderAccountInfo() {
   return renderFamilyColumns(INVITATION.accounts, (item) =>
-    `<div class="family-account-row"><div class="family-account-head"><strong>${escapeHTML(item.label)}</strong><small>${escapeHTML(item.holder)}</small></div><span>${escapeHTML(item.bank)} · ${escapeHTML(item.number)}</span></div>`, 'account');
+    `<div class="family-account-row">
+      <div class="family-account-head">
+        <strong>${escapeHTML(item.label)}</strong>
+        <small>${escapeHTML(item.holder)}</small>
+      </div>
+      <div class="family-account-number-line">
+        <span>${escapeHTML(item.bank)} · ${escapeHTML(item.number)}</span>
+        <button type="button"
+          class="account-copy-button"
+          data-copy-account="${escapeHTML(item.number)}"
+          aria-label="${escapeHTML(item.label)} 계좌번호 복사">복사</button>
+      </div>
+    </div>`, 'account');
 }
-
 function renderDirections() {
   return `<article class="paper-page direction-page" aria-label="5페이지 오시는 길">
     <div class="airmail-stamp">✈<br><small>JOURNEY MAP</small></div>
@@ -2903,13 +2975,67 @@ function closeLightbox() {
   $('#gallery-lightbox').setAttribute('aria-hidden', 'true');
 }
 
+async function copyAccountNumberToClipboard(accountNumber) {
+  if (!accountNumber) throw new Error('계좌번호가 비어 있습니다.');
+
+  if (navigator.clipboard && window.isSecureContext) {
+    await navigator.clipboard.writeText(accountNumber);
+    return;
+  }
+
+  const temporaryField = document.createElement('textarea');
+  temporaryField.value = accountNumber;
+  temporaryField.setAttribute('readonly', '');
+  temporaryField.style.position = 'fixed';
+  temporaryField.style.left = '-9999px';
+  temporaryField.style.opacity = '0';
+
+  document.body.appendChild(temporaryField);
+  temporaryField.focus();
+  temporaryField.select();
+  temporaryField.setSelectionRange(0, temporaryField.value.length);
+
+  const copied = document.execCommand('copy');
+  temporaryField.remove();
+
+  if (!copied) throw new Error('계좌번호 복사에 실패했습니다.');
+}
+      
 $('#prev-page').addEventListener('click', () => turnPage('prev'));
 $('#next-page').addEventListener('click', () => turnPage('next'));
 $('#page-jump-nav').addEventListener('click', (event) => {
   const button = event.target.closest('[data-jump-page]');
   if (button) jumpToPage(Number(button.dataset.jumpPage));
 });
-$('#book').addEventListener('click', (event) => {
+$('#book').addEventListener('click', async (event) => {
+  const copyButton = event.target.closest('[data-copy-account]');
+
+  if (copyButton) {
+    event.preventDefault();
+    const originalLabel = '복사';
+
+    try {
+      await copyAccountNumberToClipboard(copyButton.dataset.copyAccount);
+      copyButton.textContent = '완료';
+      copyButton.classList.remove('is-error');
+      copyButton.classList.add('is-copied');
+    } catch (error) {
+      copyButton.textContent = '실패';
+      copyButton.classList.remove('is-copied');
+      copyButton.classList.add('is-error');
+      console.error('계좌번호 복사 실패:', error);
+    }
+
+    window.setTimeout(() => {
+      if (copyButton.isConnected) {
+        copyButton.textContent = originalLabel;
+        copyButton.classList.remove('is-copied', 'is-error');
+      }
+    }, 1400);
+
+    return;
+  }
+
   const action = event.target.closest('[data-action]')?.dataset.action;
   if (action === 'open-gallery') openGallery();
 });
