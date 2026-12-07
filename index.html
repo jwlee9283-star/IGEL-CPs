@@ -23,7 +23,22 @@
 <meta name="twitter:image" content="https://jwlee9283-star.github.io/IGEL-CPs/share-thumbnail.jpg">
 
 <style>
+/* 5페이지 사진 부분 숨기기 */
+.direction-page .venue-photo-wrap,
+.direction-page .venue-photo-wrap::before,
+.direction-page .venue-photo-wrap::after {
+    display: none !important;
+}
 
+/* 2페이지 날짜·시간·예식장 글씨만 숨기기 */
+.invitation-signoff {
+    visibility: hidden !important;
+}
+
+/* 기존 나머지 CSS는 이 아래에 그대로 유지 */
+</style>
+</head>
+      
 :root {
   --paper: #f0e4d4;
   --paper-deep: #e8d8c5;
