@@ -2472,11 +2472,90 @@ body, button, input, select, textarea {
 </style>
       
 <style id="v24-accessible-type-scale">
-    /* 글씨 크기 약 2pt 확대 */
-    /* 본문 굵기 500~600 */
-    /* 강조 문구 굵기 700 */
-    /* 1~6페이지 글자 크기 조정 */
+/* V24 — Improve readability for older guests.
+   This final style block is intentionally placed after the existing V23 style block
+   so these font-size overrides take precedence over the earlier !important rules. */
+
+/* Use a slightly stronger weight for normal text, while keeping the two display scripts elegant. */
+.paper-page p,
+.paper-page span,
+.paper-page small,
+.paper-page a,
+.paper-page button,
+.paper-page label,
+.paper-page input,
+.paper-page textarea,
+.paper-page select,
+.paper-page figcaption {
+  font-weight: 500 !important;
+}
+.paper-page strong,
+.paper-page b {
+  font-weight: 700 !important;
+}
+.cover-script,
+.thankyou-script {
+  font-weight: 400 !important;
+}
+
+/* Page 1 — cover information (+2pt). Keep the main script title unchanged. */
+.cover-tagline { font-size: calc(13.5px + 2pt) !important; font-weight: 600 !important; }
+.cover-names {
+  font-size: clamp(calc(22px + 2pt), calc(5.25vw + 2pt), calc(28px + 2pt)) !important;
+  font-weight: 700 !important;
+}
+.cover-date { font-size: calc(14px + 2pt) !important; font-weight: 600 !important; }
+.cover-venue { font-size: calc(12px + 2pt) !important; font-weight: 600 !important; }
+
+/* Page 5 — venue, directions and gift-account details (+2pt).
+   Use the actual class names in this uploaded HTML, including family-account-number-line. */
+.direction-page .venue-name { font-size: calc(16px + 2pt) !important; font-weight: 700 !important; }
+.direction-page .venue-address { font-size: calc(10.5px + 2pt) !important; font-weight: 600 !important; line-height: 1.5 !important; }
+.direction-page .map-button { font-size: calc(10.5px + 2pt) !important; font-weight: 600 !important; }
+.direction-page .directions-details { font-size: calc(11px + 2pt) !important; font-weight: 500 !important; line-height: 1.5 !important; }
+.direction-page .directions-details > p { font-weight: 500 !important; }
+.direction-page .directions-details > p strong { font-weight: 700 !important; }
+.direction-page .family-section-title { font-size: calc(9.7px + 2pt) !important; font-weight: 600 !important; }
+.direction-page .family-column-title { font-size: calc(8.4px + 2pt) !important; font-weight: 600 !important; }
+.direction-page .family-account-head strong { font-size: calc(8.7px + 2pt) !important; font-weight: 700 !important; }
+.direction-page .family-account-head small { font-size: calc(7px + 2pt) !important; font-weight: 600 !important; }
+.direction-page .family-account-number-line > span {
+  font-size: calc(7.7px + 2pt) !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+}
+.direction-page .account-copy-button {
+  font-size: calc(8px + 2pt) !important;
+  font-weight: 600 !important;
+  min-width: 36px !important;
+  padding: 4px 6px !important;
+}
+
+/* Page 6 — closing message (+2pt). Keep the large decorative script heading unchanged. */
+.thankyou-page .thankyou-message {
+  font-size: calc(14.5px) !important;
+  font-weight: 600 !important;
+  line-height: 1.68 !important;
+}
+.thankyou-page .thankyou-sign { font-size: calc(16px + 2pt) !important; font-weight: 700 !important; }
+
+/* Page numbers and gallery supporting text (+2pt). */
+.paper-page .page-number { font-size: calc(12px + 2pt) !important; font-weight: 600 !important; }
+.gallery-modal__panel .eyebrow { font-size: calc(12px + 2pt) !important; font-weight: 600 !important; }
+.modal-caption { font-size: calc(12px + 2pt) !important; font-weight: 500 !important; }
+.lightbox-count { font-size: calc(13px + 2pt) !important; font-weight: 600 !important; }
+.gallery-empty-slot strong { font-size: calc(12px + 2pt) !important; font-weight: 700 !important; }
+.gallery-empty-slot small { font-size: calc(10px + 2pt) !important; font-weight: 500 !important; }
+.gallery-preview-badge { font-size: calc(10px + 2pt) !important; font-weight: 600 !important; }
+
+/* The account-number line has a compact mobile layout; allow it to wrap rather than shrink. */
+@media (max-width: 380px) {
+  .direction-page .family-account-number-line { gap: 4px !important; }
+  .direction-page .family-account-number-line > span { font-size: calc(7.7px + 2pt) !important; }
+  .direction-page .account-copy-button { font-size: calc(8px + 2pt) !important; }
+}
 </style>
+
       
 </head>
 <body>
